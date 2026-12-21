@@ -337,6 +337,13 @@ dialog::backdrop{background:rgba(43,18,19,.6);backdrop-filter:blur(4px)}
 .dlg h3{font-weight:800;font-size:1.6rem;text-transform:uppercase;margin:0}
 .dlg p{margin:0}
 
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 9px;border-radius:999px;background:var(--pink);color:var(--cocoa);border:2px solid var(--cream);box-shadow:0 12px 30px -10px rgba(94,42,43,.45);text-decoration:none;font:600 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:transform .35s var(--ease),background .35s}
+.wa svg{width:36px;height:36px;flex:none}
+.wa span{display:none;padding-right:10px}
+.wa:hover,.wa:focus-visible{transform:translateY(-3px);background:#F2B6C2}
+@media (min-width:900px){.wa span{display:inline}}
+.menu-open .wa{display:none}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
@@ -717,6 +724,11 @@ dialog::backdrop{background:rgba(43,18,19,.6);backdrop-filter:blur(4px)}
   <div class="foot__base"><span>© <span id="yr">2026</span> LIPSS. All rights reserved.</span><span>Now in the UAE</span></div>
 </footer>
 
+<a class="wa" href="https://wa.me/971565303620?text=Hi%20LIPSS!" target="_blank" rel="noopener" aria-label="Chat with LIPSS on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="var(--cream)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path transform="translate(6.3 6.3) scale(.475)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
 <dialog id="dlg"><div class="dlg"><h3 id="dlgT">Privacy Policy</h3><p>Placeholder. The full text will be added here before launch.</p><form method="dialog"><button class="btn" type="submit">Close</button></form></div></dialog>
 
 <script>
@@ -760,7 +772,7 @@ dialog::backdrop{background:rgba(43,18,19,.6);backdrop-filter:blur(4px)}
 
   /* shop: orders go to WhatsApp once a number is set, otherwise to Instagram Direct.
      WHATSAPP: country code + number, digits only (e.g. '971501234567'). PRICES: AED per product, only where it differs from the AED 90 in the cards. */
-  const WHATSAPP = '';
+  const WHATSAPP = '971565303620';
   const PRICES = {};
   $$('.order').forEach(a => {
     const name = a.dataset.product, card = a.closest('.card'), price = PRICES[name];
